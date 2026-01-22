@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOE | Dynamic Obfuscation Engine</title>
+    <meta name="description" content="Advanced anti-scraping protection via dynamic markup transformation.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="scanline"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <a href="index.html"
+                    style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    DOE SYSTEMS
+                </a>
+            </div>
+            <nav style="display: flex; gap: 2rem; align-items: center;">
+                <a href="index.html" class="footer-link mono">HOME</a>
+                <a href="dashboard.html" class="footer-link mono active" style="color: var(--primary)">DASHBOARD</a>
+                <a href="fleet.html" class="footer-link mono">FLEET</a>
+                <div class="status-wrap">
+                    <div class="status-indicator-dot"></div>
+                    <div class="status-badge" id="main-status">SYSTEM ACTIVE</div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="main-content">
+                <!-- Control Panel Card -->
+                <section class="cyber-card">
+                    <div class="card-header">
+                        <h2 class="glitch" data-text="Core Engine Subsystems">Core Engine Subsystems</h2>
+                        <span class="mono" style="color: var(--neon-cyan)">DOE_V2.0_CORE</span>
+                    </div>
+
+                    <div class="subsystem-grid">
+                        <!-- Group 1: Structural Mutators -->
+                        <div class="subsystem-block">
+                            <h3 class="sub-label">Structural Mutators</h3>
+                            <div class="control-item">
+                                <span class="label">Architecture</span>
+                                <select id="source-matrix" class="mono custom-select">
+                                    <option value="fleet" selected>FLEET COMMAND</option>
+                                    <option value="neural">NEURAL NODE</option>
+                                    <option value="ledger">CYBER LEDGER</option>
+                                    <option value="defense">DEFENSE GRID</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <span class="label">Polymorphic Classes</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-classes" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <span class="label">Matrix Auto-Rotation</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-rotation">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Group 2: Signal Obfuscation -->
+                        <div class="subsystem-block">
+                            <h3 class="sub-label">Signal Obfuscation</h3>
+                            <div class="control-item">
+                                <span class="label">Entropy Intensity</span>
+                                <select id="obf-level" class="mono custom-select">
+                                    <option value="low">SAFE</option>
+                                    <option value="medium" selected>STANDARD</option>
+                                    <option value="high">AGGRESSIVE</option>
+                                    <option value="insane">OVERLOAD</option>
+                                </select>
+                            </div>
+                            <div class="control-item">
+                                <span class="label">Text Fractionalization</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-text" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <span class="label">Metadata Shuffling</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-attrs">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Group 3: Interference Logic -->
+                        <div class="subsystem-block">
+                            <h3 class="sub-label">Interference Logic</h3>
+                            <div class="control-item">
+                                <span class="label">Ghost Layer Injection</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-decoys" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-item">
+                                <span class="label">Cognitive Noise Jitter</span>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="range" id="noise-range" min="0" max="100" value="30"
+                                        class="cyber-range">
+                                    <span class="mono" id="noise-val"
+                                        style="font-size: 0.7rem; min-width: 30px;">30%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="margin-top: 2rem; display: flex; gap: 15px; justify-content: flex-end; padding-top: 1.5rem; border-top: 1px solid rgba(var(--primary-rgb), 0.1);">
+                        <button class="btn btn-outline" id="reset-btn">Reset Core</button>
+                        <button class="btn btn-glow" id="run-btn">Engage Transformation</button>
+                    </div>
+                </section>
+
+                <!-- Comparison Viewer -->
+                <section class="cyber-card">
+                    <div class="card-header">
+                        <h2>Markup Transformation</h2>
+                        <span class="mono" style="color: var(--neon-purple)">DIFF_MATRIX</span>
+                    </div>
+                    <div class="viewers">
+                        <div>
+                            <span class="label">Deterministic Markup (Source)</span>
+                            <pre id="original-code" class="code-box original"></pre>
+                        </div>
+                        <div>
+                            <span class="label">Stochastic Markup (DOE Output)</span>
+                            <pre id="obfuscated-code" class="code-box"></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activity Terminal -->
+                <section class="cyber-card activity-terminal">
+                    <div class="card-header">
+                        <h2 style="font-size: 0.9rem;">System Activity Console</h2>
+                        <span class="mono" style="color: var(--primary); font-size: 0.7rem;">LIVE_STREAM</span>
+                    </div>
+                    <div id="live-console" class="mono console-box">
+                        <div class="console-line">[SYSTEM] Booting security protocols...</div>
+                        <div class="console-line">[NETWORK] Establishing satellite link...</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Sidebar Stats -->
+            <aside class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">Scraping Resistance</span>
+                    <div class="stat-value">98.4%</div>
+                    <div style="width: 100%; height: 4px; background: #222; margin-top: 10px;">
+                        <div style="width: 98%; height: 100%; background: var(--neon-green);"></div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Entropy Score</span>
+                    <div class="stat-value" id="entropy-val">4.2e-9</div>
+                    <span class="mono" style="font-size: 0.7rem; color: var(--neon-cyan)">MEASURED AT RUNTIME</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Active Decoys</span>
+                    <div class="stat-value" id="decoy-count">12</div>
+                    <span class="mono" style="font-size: 0.7rem; color: var(--text-dim)">INJECTED DOM LAYERS</span>
+                </div>
+
+                <!-- Theme Switcher -->
+                <div class="cyber-card theme-panel">
+                    <div class="card-header">
+                        <h3 style="font-size: 0.8rem;">Visual Protocols</h3>
+                    </div>
+                    <div class="theme-grid">
+                        <button class="theme-btn active" data-theme="default" style="--theme-color: #00f2ff;"
+                            title="Cyan Neon"></button>
+                        <button class="theme-btn" data-theme="purple" style="--theme-color: #bc13fe;"
+                            title="Electric Purple"></button>
+                        <button class="theme-btn" data-theme="green" style="--theme-color: #39ff14;"
+                            title="Toxic Green"></button>
+                        <button class="theme-btn" data-theme="amber" style="--theme-color: #ffb400;"
+                            title="Solar Amber"></button>
+                        <button class="theme-btn" data-theme="red" style="--theme-color: #ff3131;"
+                            title="Crimson Nova"></button>
+                    </div>
+                </div>
+
+                <div class="cyber-card" style="padding: 1rem; background: rgba(var(--primary-rgb), 0.05);">
+                    <h3 style="font-size: 0.8rem; margin-bottom: 10px;">Recent Events</h3>
+                    <div class="mono" id="event-log"
+                        style="font-size: 0.7rem; color: var(--text-dim); line-height: 1.8;">
+                        [14:22:01] Blocked Bot: Scrapy/2.1.0<br>
+                        [14:21:45] Dynamic Class Rotation Suceeded<br>
+                        [14:21:30] Decoy Layer Alpha Injected<br>
+                        [14:20:12] Engine Initialized...
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="cyber-footer">
+            <div class="footer-left">
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <span class="separator">|</span>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+            </div>
+            <div class="footer-right">
+                <span class="mono">Network Engineer: <span style="color: var(--primary)">CS TEAM</span></span>
+                <span class="separator">|</span>
+                <span class="mono">© 2026 DOE SYSTEMS</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

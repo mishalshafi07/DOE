@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOE | Fleet Command Center</title>
+    <meta name="description" content="Global fleet status and security overview.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ship-card {
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .ship-status {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .integrity-bar {
+            height: 4px;
+            background: #222;
+            width: 100%;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .integrity-fill {
+            height: 100%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scanline"></div>
+
+    <div class="container" style="max-width: 1200px;">
+        <header>
+            <div class="logo">
+                <a href="index.html"
+                    style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    DOE SYSTEMS
+                </a>
+            </div>
+            <nav style="display: flex; gap: 2rem;">
+                <a href="index.html" class="footer-link mono">HOME</a>
+                <a href="dashboard.html" class="footer-link mono">DASHBOARD</a>
+                <a href="fleet.html" class="footer-link mono active" style="color: var(--primary)">FLEET</a>
+            </nav>
+        </header>
+
+        <section class="cyber-card">
+            <div class="card-header">
+                <h2 class="glitch" data-text="Fleet Command Overview">Fleet Command Overview</h2>
+                <span class="mono" style="color: var(--primary)">STATUS: SECTOR_PRIME</span>
+            </div>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;">Real-time monitoring of all active vessels within
+                the Stellar Grid. Security protocols are currently synchronized across 14 sectors.</p>
+
+            <div class="fleet-grid">
+                <!-- Ship 1 -->
+                <div class="cyber-card ship-card">
+                    <div class="ship-status mono" style="color: var(--neon-green);">[ ACTIVE ]</div>
+                    <h3 class="cyber-font">U.S.S. ANTIGRAVITY</h3>
+                    <div class="integrity-bar">
+                        <div class="integrity-fill" style="width: 88%;"></div>
+                    </div>
+                    <div class="mono" style="font-size: 0.75rem; display: flex; justify-content: space-between;">
+                        <span>HULL: 88%</span>
+                        <span>SHIELDS: OPTIMAL</span>
+                    </div>
+                </div>
+
+                <!-- Ship 2 -->
+                <div class="cyber-card ship-card">
+                    <div class="ship-status mono" style="color: var(--secondary);">[ DOCKING ]</div>
+                    <h3 class="cyber-font">S.S. VANGUARD</h3>
+                    <div class="integrity-bar">
+                        <div class="integrity-fill"
+                            style="width: 100%; background: var(--secondary); box-shadow: 0 0 10px var(--secondary);">
+                        </div>
+                    </div>
+                    <div class="mono" style="font-size: 0.75rem; display: flex; justify-content: space-between;">
+                        <span>HULL: 100%</span>
+                        <span>SHIELDS: OFFLINE</span>
+                    </div>
+                </div>
+
+                <!-- Ship 3 -->
+                <div class="cyber-card ship-card">
+                    <div class="ship-status mono" style="color: var(--primary);">[ PATROL ]</div>
+                    <h3 class="cyber-font">I.N.S. SHADOW</h3>
+                    <div class="integrity-bar">
+                        <div class="integrity-fill" style="width: 72%;"></div>
+                    </div>
+                    <div class="mono" style="font-size: 0.75rem; display: flex; justify-content: space-between;">
+                        <span>HULL: 72%</span>
+                        <span>SHIELDS: ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="cyber-footer">
+            <div class="footer-left">
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
+                <span class="separator">|</span>
+                <a href="terms.html" class="footer-link">Terms of Service</a>
+            </div>
+            <div class="footer-right">
+                <span class="mono">Network Engineer: <span style="color: var(--primary)">CS TEAM</span></span>
+                <span class="separator">|</span>
+                <span class="mono">© 2026 DOE SYSTEMS</span>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

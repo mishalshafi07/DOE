@@ -1,0 +1,31 @@
+{
+    "engine_version": "1.0.4",
+    "enable_random_classes": true,
+    "enable_text_obfuscation": true,
+    "enable_decoy_injection": true,
+    "obfuscation_level": "medium",
+    "modules": {
+        "class_randomizer": {
+            "strategy": "alphanumeric",
+            "min_length": 8,
+            "max_length": 16,
+            "prefix": "doe_"
+        },
+        "text_obfuscator": {
+            "methods": [
+                "base64",
+                "char_substitution"
+            ],
+            "runtime_decode": true
+        },
+        "decoy_injector": {
+            "density": 0.3,
+            "element_types": [
+                "div",
+                "span",
+                "comment"
+            ]
+        }
+    },
+    "kill_switch": false
+}
